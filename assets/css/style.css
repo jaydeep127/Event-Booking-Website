@@ -1,0 +1,354 @@
+/* ===========================
+   Global Variables
+=========================== */
+:root {
+  --brand: #12cbe4;
+  --brand-dark: #3730a3;
+  --accent: #f59e0b;
+  --muted: #6b7280;
+  --bg-light: #f8fafc;
+  --bg-dark: #0b1220;
+  --text-light: #ffffff;
+}
+
+/* ===========================
+   Base Styles
+=========================== */
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  background: var(--bg-light);
+  color: #0f172a;
+}
+
+h1 {
+  font-weight: 800;
+  color: #111827;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+.navbar {
+  border-bottom: 1px solid #e9d5eb;
+}
+
+.navbar-brand div:first-child {
+  border: #12cbe4;
+}
+/* Navbar link hover effect */
+.navbar-nav .nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--brand);       /* change text color */
+  transform: scale(1.1);     /* zoom in */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7); /* light glow effect */
+}
+
+/* ===========================
+   Hero Section
+=========================== */
+.hero {
+  background: url("../images/back.jpg") no-repeat center center/cover;
+  color: white; /* makes text readable on dark images */
+  position: relative;
+  padding: 100px 0; /* adjust spacing */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4); /* dark overlay for contrast */
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  color: #c8eaeb;   /* heading color */
+}
+
+.hero .lead.text-muted {
+  color: #f1f6f8 !important;
+}
+
+.hero .btn-outline-secondary {
+  color: #fff;
+  border-color: #fff;
+}
+
+.hero .btn-outline-secondary:hover {
+  background: #fff;
+  color: #000; /* turns black on hover for contrast */
+}
+
+.hero .badge {
+  background: rgba(79, 70, 229, 0.12);
+  color: var(--brand);
+}
+
+/* ===========================
+   Event Cards
+=========================== */
+.event-card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.event-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===========================
+   Logo Section
+=========================== */
+.logo-section {
+  text-align: center;
+  padding: 4rem 0;
+  background: var(--bg-light);
+}
+
+.logo-section h2 {
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+  color: #111827;
+}
+
+.logo-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.logo-row img {
+  height: 48px;
+  opacity: .75;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.logo-row img:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* ===========================
+   Sections (General)
+=========================== */
+.section {
+  padding: 3.5rem 0;
+}
+
+/* ===========================
+   Why Choose Section
+=========================== */
+.why-choose {
+  padding: 4rem 0;
+  background: #ffffff;
+}
+
+.why-choose h2 {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: #111827;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.why-item {
+  background: #f9fafb;
+  padding: 2rem;
+  border-radius: 14px;
+  text-align: left;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.why-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.why-item i {
+  font-size: 2rem;
+  color: var(--brand);
+  margin-bottom: 1rem;
+}
+
+.why-item h6 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  margin-bottom: 0.5rem;
+}
+
+.why-item p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ===========================
+   Footer
+=========================== */
+footer {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  padding: 3.5rem 0 2rem;
+}
+
+footer .footer-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+footer .footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer .footer-links li {
+  margin-bottom: 0.6rem;
+}
+
+footer .footer-links a {
+  color: var(--text-light);
+  opacity: 0.85;
+  font-size: 0.95rem;
+  transition: opacity 0.3s ease;
+}
+
+footer .footer-links a:hover {
+  opacity: 1;
+}
+
+footer .social-icons a {
+  font-size: 1.2rem;
+  margin-right: 0.8rem;
+  color: var(--text-light);
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+footer .social-icons a:hover {
+  opacity: 1;
+  color: var(--brand);
+}
+
+/* ===========================
+   Animations
+=========================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeIn .7s forwards;
+}
+
+.delay-1 { animation-delay: .15s; }
+.delay-2 { animation-delay: .3s; }
+.delay-3 { animation-delay: .45s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: none; }
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 576px) {
+  .event-image { height: 140px; }
+}
+
+/* ===========================
+   Form Validation
+=========================== */
+.was-validated .form-control:invalid {
+  border-color: #e11d48;
+}
+
+.was-validated .form-control:valid {
+  border-color: #10b981;
+}
+
+/* ===========================
+   Modal Slide Animation
+=========================== */
+#contactModal.modal.fade .modal-dialog,
+#signupModal.modal.fade .modal-dialog,
+#loginModal.modal.fade .modal-dialog,
+#createEventModal.modal.fade .modal-dialog {
+  transform: translateX(-100%); /* start off-screen left */
+  transition: transform 0.5s ease-out;
+}
+
+#contactModal.modal.fade.show .modal-dialog,
+#signupModal.modal.fade.show .modal-dialog,
+#loginModal.modal.fade.show .modal-dialog,
+#createEventModal.modal.fade.show .modal-dialog {
+  transform: translateX(0); /* slide into center */
+}
+
+/* Make carousel arrows black with pulsing white glow */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: black;        /* Black color */
+    border-radius: 50%;             /* Circular shape */
+    width: 40px;                    /* Arrow container size */
+    height: 40px;
+    background-size: 100%, 100%;
+    box-shadow: 0 0 10px white;     /* Initial white glow */
+    transition: box-shadow 0.3s ease;
+    animation: glowPulse 2s infinite alternate; /* Pulsing animation */
+}
+
+/* Optional: hover effect for extra glow */
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    box-shadow: 0 0 25px white;
+}
+
+/* Keyframes for soft pulsing glow */
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 5px white;
+    }
+    50% {
+        box-shadow: 0 0 15px white;
+    }
+    100% {
+        box-shadow: 0 0 10px white;
+    }
+}
+
+.right-card {
+    max-width: 400px;      /* card width */
+    width: 100%;           /* responsive */
+    margin-top: 20px;      /* space below carousel */
+}
+.carousel-wrapper {
+    max-width: 500px;      /* carousel width */
+    margin-left: auto;     /* push to right */
+}
